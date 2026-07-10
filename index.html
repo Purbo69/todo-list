@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aplikasi pengelola tugas harian yang ringkas dan responsif.">
+  <title>Tasky - Daftar Tugas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Tasky home">
+        <span class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <span>Tasky</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a class="active" href="#">Dashboard</a>
+        <a href="#taskList">Tasks</a>
+        <a href="#dueDate">Calendar</a>
+        <a href="#stats">Reports</a>
+      </nav>
+
+      <div class="header-actions" aria-label="Aksi cepat">
+        <button type="button" aria-label="Cari"><svg aria-hidden="true"><use href="#icon-search"></use></svg></button>
+        <button type="button" aria-label="Notifikasi"><svg aria-hidden="true"><use href="#icon-bell"></use></svg></button>
+        <button type="button" aria-label="Pengaturan"><svg aria-hidden="true"><use href="#icon-settings"></use></svg></button>
+      </div>
+
+      <div class="profile">
+        <div class="profile-copy">
+          <strong>Wahyu</strong>
+          <span>Software Developer</span>
+        </div>
+        <div class="avatar" aria-hidden="true">W</div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <p class="eyebrow"><span></span> DAFTAR TUGAS</p>
+        <h1>Selamat <span id="greeting">datang</span>, Wahyu.</h1>
+        <p class="hero-text">Catat, urutkan, dan selesaikan pekerjaan hari ini.</p>
+      </div>
+      <div class="date-card">
+        <span id="currentDay">SENIN</span>
+        <strong id="currentDate">06</strong>
+        <p id="currentMonthYear">JULI 2026</p>
+      </div>
+    </section>
+
+    <section class="dashboard-grid">
+      <aside class="composer glass-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="section-label">TUGAS BARU</p>
+            <h2>Buat tugas baru</h2>
+          </div>
+        </div>
+
+        <form id="taskForm">
+          <div class="field">
+            <label for="taskInput">Apa yang perlu diselesaikan?</label>
+            <textarea id="taskInput" rows="4" maxlength="180" placeholder="Ketik detail tugas di sini..." required></textarea>
+            <span class="character-count"><span id="characterCount">0</span>/180</span>
+          </div>
+
+          <div class="field">
+            <label for="dueDate">Target selesai</label>
+            <input id="dueDate" type="date" required>
+          </div>
+
+          <fieldset class="priority-field">
+            <legend>Level prioritas</legend>
+            <div class="priority-options">
+              <label class="priority-option low">
+                <input type="radio" name="priority" value="low">
+                <span><i></i> Low</span>
+              </label>
+              <label class="priority-option medium">
+                <input type="radio" name="priority" value="medium" checked>
+                <span><i></i> Medium</span>
+              </label>
+              <label class="priority-option high">
+                <input type="radio" name="priority" value="high">
+                <span><i></i> High</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <button class="primary-button" type="submit">
+            <span>Tambahkan Tugas</span>
+          </button>
+
+          <div class="focus-note">
+            <div>
+              <strong>Catatan</strong>
+              <p>Tulis tugas dengan jelas supaya mudah dikerjakan nanti.</p>
+            </div>
+          </div>
+        </form>
+      </aside>
+
+      <section class="workspace">
+        <div id="stats" class="stats" aria-label="Ringkasan tugas">
+          <article class="stat-card">
+            <span class="stat-icon cyan" aria-hidden="true"><svg><use href="#icon-folder"></use></svg></span>
+            <div><strong id="totalCount">0</strong><span>Total tugas</span></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon purple" aria-hidden="true"><svg><use href="#icon-trending"></use></svg></span>
+            <div><strong id="activeCount">0</strong><span>Sedang berjalan</span></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon green" aria-hidden="true"><svg><use href="#icon-check-circle"></use></svg></span>
+            <div><strong id="doneCount">0</strong><span>Diselesaikan</span></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon red" aria-hidden="true"><svg><use href="#icon-clock"></use></svg></span>
+            <div><strong id="overdueCount">0</strong><span>Terlambat</span></div>
+          </article>
+        </div>
+
+        <div class="task-board glass-panel">
+          <div class="board-toolbar">
+            <div class="tabs" role="tablist" aria-label="Filter tugas">
+              <button class="tab active" data-filter="all" role="tab">Semua <span id="allBadge">0</span></button>
+              <button class="tab" data-filter="active" role="tab">To Do</button>
+              <button class="tab" data-filter="done" role="tab">Done</button>
+              <button class="tab" data-filter="overdue" role="tab">Overdue</button>
+            </div>
+            <button id="deleteAllButton" class="delete-all" type="button">Hapus Semua</button>
+          </div>
+
+          <div id="taskList" class="task-list" aria-live="polite"></div>
+
+          <div id="emptyState" class="empty-state">
+            <div class="empty-orbit" aria-hidden="true"><span><svg><use href="#icon-inbox"></use></svg></span></div>
+            <h3>Ruang kerja masih bersih</h3>
+            <p>Tambahkan tugas pertamamu untuk mulai bergerak.</p>
+            <div class="starter-ideas">
+              <span>Susun rencana hari ini</span>
+              <span>Atur target waktumu</span>
+              <span>Centang saat selesai</span>
+            </div>
+          </div>
+
+          <div class="progress-panel">
+            <div class="progress-copy">
+              <span>PROGRES HARI INI</span>
+              <strong id="progressText">Ayo mulai tugas pertamamu!</strong>
+            </div>
+            <div class="progress-track" aria-label="Progres penyelesaian tugas">
+              <span id="progressBar"></span>
+            </div>
+            <b id="progressPercent">0%</b>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <footer>
+      <span><i></i> Daftar tugas pribadi</span>
+      <p>Tasky <b>-</b> 2026</p>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <template id="taskTemplate">
+    <article class="task-item">
+      <button class="check-button" type="button" aria-label="Tandai tugas selesai"><span><svg><use href="#icon-check"></use></svg></span></button>
+      <div class="task-content">
+        <div class="task-meta">
+          <span class="priority-badge"></span>
+          <span class="task-date"></span>
+        </div>
+        <p class="task-title"></p>
+      </div>
+      <button class="delete-button" type="button" aria-label="Hapus tugas"><svg><use href="#icon-trash"></use></svg></button>
+    </article>
+  </template>
+
+  <svg class="icon-sprite" aria-hidden="true">
+    <symbol id="icon-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path>
+    </symbol>
+    <symbol id="icon-bell" viewBox="0 0 24 24">
+      <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path>
+    </symbol>
+    <symbol id="icon-settings" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1a1.7 1.7 0 0 0 1.9.3A1.7 1.7 0 0 0 10 3V2.8h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z"></path>
+    </symbol>
+    <symbol id="icon-folder" viewBox="0 0 24 24">
+      <path d="M3 6h6l2 2h10v10H3z"></path><path d="M3 6v12"></path>
+    </symbol>
+    <symbol id="icon-trending" viewBox="0 0 24 24">
+      <path d="m3 17 6-6 4 4 8-8"></path><path d="M15 7h6v6"></path>
+    </symbol>
+    <symbol id="icon-check-circle" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path>
+    </symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path>
+    </symbol>
+    <symbol id="icon-inbox" viewBox="0 0 24 24">
+      <path d="M4 5h16v14H4z"></path><path d="M4 14h4l2 2h4l2-2h4"></path>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="m5 12 4 4L19 6"></path>
+    </symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24">
+      <path d="M4 7h16"></path><path d="M9 7V4h6v3"></path><path d="m6 7 1 14h10l1-14"></path><path d="M10 11v6M14 11v6"></path>
+    </symbol>
+  </svg>
+
+  <script src="script.js"></script>
+</body>
+</html>
